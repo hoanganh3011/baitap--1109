@@ -1,0 +1,87 @@
+ 1. Tìm giá trị lớn nhất trong 3 số
+def max_of_three(a, b, c):
+    return max(a, b, c)
+
+# 2. Tính tổng tất cả các số trong danh sách
+def sum_of_list(numbers):
+    return sum(numbers)
+
+# 3. Đảo ngược một chuỗi
+def reverse_string(s):
+    return s[::-1]
+
+# 4. Tính giai thừa của một số
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+# 5. Kiểm tra số nguyên tố
+def is_prime(num):
+    if num <= 1:
+        return False
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+# 6. In ra tất cả số nguyên tố nhỏ hơn một số
+def primes_less_than(n):
+    primes = []
+    for num in range(2, n):
+        if is_prime(num):
+            primes.append(num)
+    return primes
+
+# 7. In ra N số nguyên tố đầu tiên
+def first_n_primes(n):
+    primes = []
+    num = 2
+    while len(primes) < n:
+        if is_prime(num):
+            primes.append(num)
+        num += 1
+    return primes
+
+# 8. Kiểm tra số hoàn hảo và in ra các số hoàn hảo nhỏ hơn 1000
+def is_perfect(num):
+    divisors_sum = sum(i for i in range(1, num) if num % i == 0)
+    return divisors_sum == num
+
+def perfect_numbers_less_than_1000():
+    return [i for i in range(1, 1000) if is_perfect(i)]
+
+# 9. Kiểm tra chuỗi có phải là Pangram hay không
+def is_pangram(s):
+    alphabet = set("abcdefghijklmnopqrstuvwxyz")
+    return set(s.lower()) >= alphabet
+
+# Ví dụ sử dụng:
+
+# 1. Max of three numbers
+print(max_of_three(3, 5, 2))  # Output: 5
+
+# 2. Sum of all numbers in a list
+print(sum_of_list([1, 2, 3, 4]))  # Output: 10
+
+# 3. Reverse a string
+print(reverse_string("hello"))  # Output: "olleh"
+
+# 4. Factorial of a number
+print(factorial(5))  # Output: 120
+
+# 5. Check if a number is prime
+print(is_prime(7))  # Output: True
+
+# 6. Prime numbers less than a given number
+print(primes_less_than(10))  # Output: [2, 3, 5, 7]
+
+# 7. First N prime numbers
+print(first_n_primes(5))  # Output: [2, 3, 5, 7, 11]
+
+# 8. Perfect numbers less than 1000
+print(perfect_numbers_less_than_1000())  # Output: [6, 28, 496]
+
+# 9. Check if a string is a pangram
+print(is_pangram("The quick brown fox jumps over the lazy dog"))  # Output: True
